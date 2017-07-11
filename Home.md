@@ -6,8 +6,6 @@
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec=false`
 
-### Decorator
-
 ### Local reference
 
 _component.html_
