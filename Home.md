@@ -8,27 +8,27 @@
 
 ### Parent > child communication (custom properties & alias)
 
-_parent-component.html_
-```
-<app-my-component [theName]="myName" [theAliasName]="myAliasName"></app-my-component>
-```
-
 _parent-component.ts_
 ```
 myName: string = 'Clark Kent';
 myAliasName: string = 'Superman';
 ```
 
-_child-component.html_
+_parent-component.html_
 ```
-<p>{{ theName }}</p> //Clark Kent
-<p>{{ theRealName }}</p> //Superman
+<app-my-component [theName]="myName" [theAliasName]="myAliasName"></app-my-component>
 ```
 
 _child-component.ts_
 ```
 @Input() theName: string;
 @Input('theAliasName') theRealName: string;
+```
+
+_child-component.html_
+```
+<p>{{ theName }}</p> //Clark Kent
+<p>{{ theRealName }}</p> //Superman
 ```
 
 ### Local reference
