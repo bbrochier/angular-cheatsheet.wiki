@@ -61,6 +61,7 @@ _child-component.html_
 
 Tell the component whether encapsulate the CSS inside the component (None) or makes it available to the entire application (Emulated or Native)
 
+_component.ts_
 ```
 @Component({
   [...]
