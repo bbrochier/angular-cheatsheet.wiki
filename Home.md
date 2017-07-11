@@ -52,3 +52,13 @@ child-component.html
     <ng-content></ng-content>
 </div>
 ```
+
+### View encapsulation
+Tell the component whether encapsulate the CSS inside the component (None) or makes it available to the entire application (Emulated or Native)
+
+```
+@Component({
+  [...]
+  encapsulation: ViewEncapsulation.None //'Emulated'(default, use classes), 'Native'(use the shadow DOM)
+})
+```
