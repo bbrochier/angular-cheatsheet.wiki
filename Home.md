@@ -6,6 +6,28 @@
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec=false`
 
+### Parent > child communication (custom properties)
+
+_parent-component.html_
+```
+<app-my-component [theName]="myName"></app-my-component>
+```
+
+_parent-component.ts_
+```
+myName: string = 'Brian';
+```
+
+_child-component.html_
+```
+<p>{{ theName }}</p>
+```
+
+_child-component.ts_
+```
+theName: string;
+```
+
 ### Local reference
 
 _component.html_
