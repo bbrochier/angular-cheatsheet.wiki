@@ -20,7 +20,7 @@ myName: string = 'Brian';
 
 _child-component.html_
 ```
-<p>{{ theName }}</p>
+<p>{{ theName }}</p> //Brian
 ```
 
 _child-component.ts_
