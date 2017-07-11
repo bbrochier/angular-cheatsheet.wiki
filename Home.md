@@ -9,12 +9,14 @@
 ### Decorator
 
 ### Local reference
-component.html
+
+_component.html_
 ```
 <input type="text" #myRefInput>
 <button (click)="onAdd(myRefInput)">Add</button>
 ```
-component.ts
+
+_component.ts_
 ```
 onAdd(nameInput:HTMLInputElement) {
   myName = nameInput.value;
@@ -22,12 +24,14 @@ onAdd(nameInput:HTMLInputElement) {
 ```
 
 ### @ViewChild() (similar to Local reference)
-component.html
+
+_component.html_
 ```
 <input type="text" #myRefInput>
 <button (click)="onAdd()">Add</button>
 ```
-component.ts
+
+_component.ts_
 ```
 @ViewChild('myRefInput') nameInput: ElementRef;
 onAdd() {
@@ -39,14 +43,14 @@ onAdd() {
 
 Project content from the parent component to the child component
 
-parent-component.html
+_parent-component.html_
 ```
 <app-my-component>
     <p>html content here</p>
 </app-my-component>
 ```
 
-child-component.html
+_child-component.html_
 ```
 <div class="container">
     <ng-content></ng-content>
@@ -54,6 +58,7 @@ child-component.html
 ```
 
 ### View encapsulation
+
 Tell the component whether encapsulate the CSS inside the component (None) or makes it available to the entire application (Emulated or Native)
 
 ```
