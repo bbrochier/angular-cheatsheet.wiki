@@ -6,26 +6,29 @@
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec=false`
 
-### Parent > child communication (custom properties)
+### Parent > child communication (custom properties & alias)
 
 _parent-component.html_
 ```
-<app-my-component [theName]="myName"></app-my-component>
+<app-my-component [theName]="myName" [theAliasName]="myAliasName"></app-my-component>
 ```
 
 _parent-component.ts_
 ```
-myName: string = 'Brian';
+myName: string = 'Clark Kent';
+myAliasName: string = 'Superman';
 ```
 
 _child-component.html_
 ```
-<p>{{ theName }}</p> //Brian
+<p>{{ theName }}</p> //Clark Kent
+<p>{{ theRealName }}</p> //Superman
 ```
 
 _child-component.ts_
 ```
-theName: string;
+@Input() theName: string;
+@Input('theAliasName') theRealName: string;
 ```
 
 ### Local reference
