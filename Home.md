@@ -21,6 +21,20 @@ onAdd(nameInput:HTMLInputElement) {
 }
 ```
 
+### @ViewChild() (similar to Local reference)
+component.html
+```
+<input type="text" #myRefInput>
+<button (click)="onAdd()">Add</button>
+```
+component.ts
+```
+@ViewChild('myRefInput') nameInput: ElementRef;
+onAdd() {
+  myName = this.nameInput.nativeElement.value;
+}
+```
+
 ### Projecting content (ngContent)
 
 Project content from the parent component to the child component
