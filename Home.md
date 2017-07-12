@@ -6,6 +6,38 @@
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec=false`
 
+
+### Child > parent communication (custom events)
+
+_parent-component.ts_
+```
+theName: string;
+
+onNameAdded(theName) {
+  console.log(theName + 'was added!');
+}
+```
+
+_parent-component.html_
+```
+<app-my-component (nameAdded)="onNameAdded($event)"></app-my-component>
+```
+
+_child-component.ts_
+```
+@Output() nameAdded = new EventEmitter<string>(); //if object emitted: <{name: string, color: string}>
+
+onAddName(name:string) {
+  this.nameAdded.emit(name); //if object: ({name: string, color: string})
+}
+```
+
+_child-component.html_
+```
+ <button (click)="onAddName('Flash Gordon')">Add name</button>
+```
+
+
 ### Parent > child communication (custom properties & alias)
 
 _parent-component.ts_
