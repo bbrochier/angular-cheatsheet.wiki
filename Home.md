@@ -4,7 +4,7 @@
 
 ### CLI
 `ng generate component <name>` or `ng g c <name>`
-`ng g c <name> --spec=false`
+`ng g c <name> --spec false`
 
 
 ### Child > parent communication (custom events)
