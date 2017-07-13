@@ -9,18 +9,9 @@
 
 ### Child > parent communication (custom events)
 
-_parent-component.ts_
+_child-component.html_
 ```
-theName: string;
-
-onNameAdded(theName) {
-  console.log(theName + 'was added!');
-}
-```
-
-_parent-component.html_
-```
-<app-my-component (nameAdded)="onNameAdded($event)"></app-my-component>
+ <button (click)="onAddName('Flash Gordon')">Add name</button>
 ```
 
 _child-component.ts_
@@ -32,9 +23,18 @@ onAddName(name:string) {
 }
 ```
 
-_child-component.html_
+_parent-component.html_
 ```
- <button (click)="onAddName('Flash Gordon')">Add name</button>
+<app-my-component (nameAdded)="onNameAdded($event)"></app-my-component>
+```
+
+_parent-component.ts_
+```
+theName: string;
+
+onNameAdded(theName) {
+  console.log(theName + 'was added!');
+}
 ```
 
 
