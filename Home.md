@@ -9,10 +9,10 @@
 ### If/else
 _component.html_
 ```
- <app-child-comp *ngIf="myVar == true; else myRef"></app-child-comp>
-    <ng-template #myRef>
-      <p>Lorem ipsum dolores !</p>
-    </ng-template>
+<app-child-comp *ngIf="myVar == true; else myRef"></app-child-comp>
+<ng-template #myRef>
+  <p>Lorem ipsum dolores !</p>
+</ng-template>
 ```
 
 ### Child > parent communication (custom events)
