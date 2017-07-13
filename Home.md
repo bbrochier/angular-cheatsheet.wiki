@@ -9,8 +9,8 @@
 ### If/else
 _component.html_
 ```
- <app-child-component *ngIf="myVariable == true; else myReference"></app-child-component>
-    <ng-template #myReference>
+ <app-child-comp *ngIf="myVar == true; else myRef"></app-child-comp>
+    <ng-template #myRef>
       <p>Lorem ipsum dolores !</p>
     </ng-template>
 ```
