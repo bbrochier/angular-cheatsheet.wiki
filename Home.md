@@ -24,7 +24,9 @@ _child-component.html_
 
 _child-component.ts_
 ```
-@Output() nameAdded = new EventEmitter<string>(); //if object emitted: <{name: string, color: string}>
+@Output() nameAdded = new EventEmitter<string>();
+//if object emitted: <{name: string, color: string}>
+//if nothing to emit: <void>
 
 onAddName(name:string) {
   this.nameAdded.emit(name); //if object: ({name: string, color: string})
