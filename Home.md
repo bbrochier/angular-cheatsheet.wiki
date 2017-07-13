@@ -6,6 +6,14 @@
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec false`
 
+### If/else
+_component.html_
+```
+ <app-child-component *ngIf="myVariable == true; else myReference"></app-child-component>
+    <ng-template #myReference>
+      <p>Lorem ipsum dolores !</p>
+    </ng-template>
+```
 
 ### Child > parent communication (custom events)
 
