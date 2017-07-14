@@ -147,6 +147,11 @@ _component.ts_
 
 ### Custom directive
 
+_component.html_
+```
+<p appBasicHighlight>content here</p>
+```
+
 _my-directive.directive.ts_
 ```
 import { Directive, OnInit, ElementRef } from '@angular/core';
@@ -224,7 +229,7 @@ export class BetterHighlightDirective {
 
 _my-directive.directive.ts_
 ```
-import { Directive, ElementRef, HostListener, HostBinding } from '@angular/core';
+import { Directive, HostListener, HostBinding } from '@angular/core';
 
 @Directive({
   selector: '[appBetterHighlight]'
@@ -232,7 +237,7 @@ import { Directive, ElementRef, HostListener, HostBinding } from '@angular/core'
 export class BetterHighlightDirective {
   @HostBinding('style.backgroundColor') backgroundColor: string = 'transparent';
 
-  constructor(private elRef: ElementRef) { }
+  constructor() { }
 
   @HostListener('mouseenter') mouseover(eventData: Event) {
     this.backgroundColor = 'blue';
@@ -240,6 +245,41 @@ export class BetterHighlightDirective {
 
   @HostListener('mouseleave') mouseleave(eventData: Event) {
     this.backgroundColor = 'transparent';
+  }
+}
+```
+
+### Custom directive Binding
+
+_component.html_
+```
+<p appBetterHighlight="red" [defaultColor]="'green'">content here</p>
+```
+
+_my-directive.directive.ts_
+```
+import { Directive, OnInit, Input, HostListener, HostBinding } from '@angular/core';
+
+@Directive({
+  selector: '[appBetterHighlight]'
+})
+export class BetterHighlightDirective implements OnInit {
+  @Input() defaultColor: string;
+  @Input('appBetterHighlight') highlightColor: string;
+  @HostBinding('style.backgroundColor') backgroundColor: string = this.defaultColor;
+
+  constructor() {}
+
+  ngOnInit() {
+    this.backgroundColor = this.defaultColor;
+  }
+
+  @HostListener('mouseenter') mouseover(eventData: Event) {
+    this.backgroundColor = this.highlightColor;
+  }
+
+  @HostListener('mouseleave') mouseleave(eventData: Event) {
+    this.backgroundColor = this.defaultColor;
   }
 }
 ```
