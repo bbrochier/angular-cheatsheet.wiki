@@ -140,6 +140,8 @@ _component.ts_
 })
 ```
 
+## Directives
+
 ### Custom directive (with renderer)
 More about renderer: https://angular.io/api/core/Renderer2
 
@@ -171,4 +173,28 @@ import { BasicHighlightDirective } from './my-directives/my-directive.directive'
     BasicHighlightDirective
   ]
 [...]
+```
+
+## HostListener
+_my-directive.directive.ts_
+```
+import { Directive, Renderer2, OnInit, ElementRef, HostListener } from '@angular/core';
+
+@Directive({
+  selector: '[appBetterHighlight]'
+})
+export class BetterHighlightDirective {
+
+  constructor(private elRef: ElementRef, private renderer: Renderer2) { }
+
+  ngOnInit() { }
+
+  @HostListener('mouseenter') mouseover(eventData: Event) {
+    this.renderer.setStyle(this.elRef.nativeElement, 'background-color', 'blue');
+  }
+
+  @HostListener('mouseleave') mouseleave(eventData: Event) {
+    this.renderer.setStyle(this.elRef.nativeElement, 'background-color', 'transparent');
+  }
+}
 ```
