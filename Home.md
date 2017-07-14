@@ -140,20 +140,22 @@ _component.ts_
 })
 ```
 
-### Custom directive
+### Custom directive (with renderer)
+More about renderer: https://angular.io/api/core/Renderer2
 
 _my-directive.directive.ts_
 ```
-import { Directive, ElementRef, OnInit} from '@angular/core';
+import { Directive, OnInit, ElementRef, Renderer2 } from '@angular/core';
 
-@Directive ({
+@Directive({
   selector: '[appBasicHighlight]'
 })
-export class BasicHighlightDirective implements OnInit {
-  constructor(private elementRef: ElementRef) {}
+export class BasicHighlightDirective {
+
+  constructor(private elRef: ElementRef, private renderer: Renderer2) { }
 
   ngOnInit() {
-    this.elementRef.nativeElement.style.backgroundColor = 'green';
+    this.renderer.setStyle(this.elRef.nativeElement, 'background-color', 'blue');
   }
 }
 ```
