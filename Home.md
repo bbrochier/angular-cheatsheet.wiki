@@ -254,6 +254,7 @@ export class BetterHighlightDirective {
 _component.html_
 ```
 <p appBetterHighlight="red" [defaultColor]="'green'">content here</p>
+// [appBetterHighlight]="'red'" defaultColor="green" works too !
 ```
 
 _my-directive.directive.ts_
