@@ -175,7 +175,7 @@ import { BasicHighlightDirective } from './my-directives/my-directive.directive'
 [...]
 ```
 
-## HostListener
+### HostListener
 _my-directive.directive.ts_
 ```
 import { Directive, Renderer2, OnInit, ElementRef, HostListener } from '@angular/core';
