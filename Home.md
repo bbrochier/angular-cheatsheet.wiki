@@ -6,6 +6,12 @@
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec false`
 
+### ngClass
+_component.html_
+```
+<p [ngClass]="{myClass: myVar !== 0}">
+```
+
 ### If/else
 _component.html_
 ```
@@ -132,4 +138,22 @@ _component.ts_
   [...]
   encapsulation: ViewEncapsulation.None //'Emulated'(default, use classes), 'Native'(use the shadow DOM)
 })
+```
+
+### Custom directive
+
+_my-directive.directive.ts_
+```
+import { Directive, ElementRef, OnInit} from '@angular/core';
+
+@Directive ({
+  selector: '[appBasicHighlight]'
+})
+export class BasicHighlightDirective implements OnInit {
+  constructor(private elementRef: ElementRef) {}
+
+  ngOnInit() {
+    this.elementRef.nativeElement.style.backgroundColor = 'green';
+  }
+}
 ```
