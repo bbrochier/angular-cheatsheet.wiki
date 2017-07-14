@@ -142,7 +142,41 @@ _component.ts_
 
 ## Directives
 
-### Custom directive (with renderer)
+### CLI
+`ng generate directive my-directive` or `ng g d my-directive`
+
+### Custom directive
+
+_my-directive.directive.ts_
+```
+import { Directive, OnInit, ElementRef } from '@angular/core';
+
+@Directive({
+  selector: '[appBasicHighlight]'
+})
+export class BasicHighlightDirective implements OnInit {
+  constructor(private elementRef: ElementRef) {}
+
+  ngOnInit() {
+    this.elementRef.nativeElement.style.backgroundColor = 'green';
+  }
+}
+```
+
+_app.module.ts_
+```
+[...]
+import { BasicHighlightDirective } from './my-directives/my-directive.directive';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    BasicHighlightDirective
+  ]
+[...]
+```
+
+### Custom directive (improved with renderer)
 More about renderer: https://angular.io/api/core/Renderer2
 
 _my-directive.directive.ts_
@@ -162,20 +196,7 @@ export class BasicHighlightDirective {
 }
 ```
 
-_app.module.ts_
-```
-[...]
-import { BasicHighlightDirective } from './my-directives/my-directive.directive';
-
-@NgModule({
-  declarations: [
-    AppComponent,
-    BasicHighlightDirective
-  ]
-[...]
-```
-
-### HostListener
+### Custom directive Events (HostListener)
 _my-directive.directive.ts_
 ```
 import { Directive, Renderer2, OnInit, ElementRef, HostListener } from '@angular/core';
@@ -195,6 +216,30 @@ export class BetterHighlightDirective {
 
   @HostListener('mouseleave') mouseleave(eventData: Event) {
     this.renderer.setStyle(this.elRef.nativeElement, 'background-color', 'transparent');
+  }
+}
+```
+
+### Custom directive HostBinding
+
+_my-directive.directive.ts_
+```
+import { Directive, ElementRef, HostListener, HostBinding } from '@angular/core';
+
+@Directive({
+  selector: '[appBetterHighlight]'
+})
+export class BetterHighlightDirective {
+  @HostBinding('style.backgroundColor') backgroundColor: string = 'transparent';
+
+  constructor(private elRef: ElementRef) { }
+
+  @HostListener('mouseenter') mouseover(eventData: Event) {
+    this.backgroundColor = 'blue';
+  }
+
+  @HostListener('mouseleave') mouseleave(eventData: Event) {
+    this.backgroundColor = 'transparent';
   }
 }
 ```
