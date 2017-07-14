@@ -157,3 +157,16 @@ export class BasicHighlightDirective implements OnInit {
   }
 }
 ```
+
+_app.module.ts_
+```
+[...]
+import { BasicHighlightDirective } from './my-directives/my-directive.directive';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    BasicHighlightDirective
+  ]
+[...]
+```
