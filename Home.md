@@ -289,7 +289,7 @@ export class BetterHighlightDirective implements OnInit {
 
 _component.html_
 ```
-<p *appUnless="myVariable">Show if myVariable is false</div>
+<p *appUnless="myVariable">Show if myVariable is false</p>
 ```
 
 _my-directive.directive.ts_
@@ -311,4 +311,16 @@ export class UnlessDirective {
   constructor(private templateRef: TemplateRef<any>, private vcRef: ViewContainerRef) { }
 
 }
+```
+
+### ngSwitch directive
+
+_component.html_
+```
+<div [ngSwitch]="value">
+  <p *ngSwitchCase="5">Value equal 5</p>
+  <p *ngSwitchCase="10">Value equal 10</p>
+  <p *ngSwitchCase="15">Value equal 15</p>
+  <p *ngSwitchDefault>Default value</p>
+</div>
 ```
