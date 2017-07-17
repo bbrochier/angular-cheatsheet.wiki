@@ -354,3 +354,78 @@ export class AccountComponent {
   }
 }
 ```
+
+### Data Service
+The data service is usually instantiated in the highest component in the hierarchy and flows down. Means, in the child component you shouldn't add it as a provider.
+
+_accounts.service.ts_
+```
+export class AccountsService {
+  accounts = [
+    {
+      name: 'Master Account',
+      status: 'active'
+    },
+    {
+      name: 'Testaccount',
+      status: 'inactive'
+    },
+    {
+      name: 'Hidden Account',
+      status: 'unknown'
+    }
+  ];
+
+  addAccount(name: string, status: string) {
+    this.accounts.push({name: name, status: status});
+  }
+
+  updateAccount(id: number, status: string) {
+    this.accounts[id].status = status;
+  }
+}
+```
+
+_parent.component.ts_
+```
+import {Component, OnInit} from '@angular/core';
+import { AccountsService } from './accounts.service';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  providers: [AccountsService]
+})
+export class AppComponent implements OnInit {
+  accounts: {name: string, status: string}[] = [];
+  constructor(private accountsService: AccountsService) {}
+
+  ngOnInit () {
+    this.accounts = this.accountsService.accounts;
+  }
+}
+
+```
+
+_child.component.ts_
+```
+import { Component } from '@angular/core';
+import { LoggingService } from '../logging.service';
+import { AccountsService } from '../accounts.service';
+
+@Component({
+  selector: 'app-new-account',
+  templateUrl: './new-account.component.html',
+  providers: [LoggingService] //AccountsService is not called here
+})
+export class NewAccountComponent {
+
+  constructor(private logService: LoggingService, private accountsService: AccountsService) {}
+
+  onCreateAccount(accountName: string, accountStatus: string) {
+    this.accountsService.addAccount(accountName, accountStatus);
+    this.logService.logStatusChange(status);
+  }
+}
+
+```
