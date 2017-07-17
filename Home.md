@@ -356,7 +356,7 @@ export class AccountComponent {
 ```
 
 ### Data Service
-The data service is usually instantiated in the highest component in the hierarchy and flows down. Means, in the child component you shouldn't add it as a provider.
+The data service is usually instantiated in the highest component in the hierarchy and flows down. Means, in the child component you shouldn't add it as a provider. If you want your service available everywhere, instantiate it in the app.module.ts
 
 _accounts.service.ts_
 ```
@@ -388,13 +388,28 @@ export class AccountsService {
 
 _parent.component.ts_
 ```
+[...]
+import { AccountsService } from './accounts.service';
+
+@NgModule({
+ [...]
+  providers: [
+    AccountsService
+  ]
+})
+[...]
+
+```
+
+_app.component.ts_
+```
 import {Component, OnInit} from '@angular/core';
 import { AccountsService } from './accounts.service';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  providers: [AccountsService]
+  templateUrl: './app.component.html'
+  //no call of AccountService in providers since it's in the app.module.ts
 })
 export class AppComponent implements OnInit {
   accounts: {name: string, status: string}[] = [];
@@ -416,7 +431,7 @@ import { AccountsService } from '../accounts.service';
 @Component({
   selector: 'app-new-account',
   templateUrl: './new-account.component.html',
-  providers: [LoggingService] //AccountsService is not called here
+  providers: [LoggingService] //AccountsService is not called but in app.module.ts
 })
 export class NewAccountComponent {
 
