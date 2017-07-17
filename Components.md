@@ -1,18 +1,14 @@
-# angular-cheatsheet
-
-## Components
-
-### CLI
+## CLI
 `ng generate component <name>` or `ng g c <name>`
 `ng g c <name> --spec false`
 
-### ngClass
+## ngClass
 _component.html_
 ```
 <p [ngClass]="{myClass: myVar !== 0}">
 ```
 
-### If/else
+## If/else
 _component.html_
 ```
 <app-child-comp *ngIf="myVar == true; else myRef"></app-child-comp>
@@ -21,7 +17,7 @@ _component.html_
 </ng-template>
 ```
 
-### Child > parent communication (custom events)
+## Child > parent communication (custom events)
 
 _child-component.html_
 ```
@@ -79,7 +75,7 @@ _child-component.html_
 <p>{{ theRealName }}</p> //Superman
 ```
 
-### Local reference
+## Local reference
 
 _component.html_
 ```
@@ -94,7 +90,7 @@ onAdd(nameInput:HTMLInputElement) {
 }
 ```
 
-### @ViewChild() (similar to Local reference)
+## @ViewChild() (similar to Local reference)
 
 _component.html_
 ```
@@ -110,7 +106,7 @@ onAdd() {
 }
 ```
 
-### Projecting content (ngContent)
+## Projecting content (ngContent)
 
 Project content from the parent component to the child component
 
@@ -128,7 +124,7 @@ _child-component.html_
 </div>
 ```
 
-### View encapsulation
+## View encapsulation
 
 Tell the component whether encapsulate the CSS inside the component (None) or makes it available to the entire application (Emulated or Native)
 
