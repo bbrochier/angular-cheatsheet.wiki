@@ -324,3 +324,33 @@ _component.html_
   <p *ngSwitchDefault>Default value</p>
 </div>
 ```
+
+## Services
+
+### Basic service
+
+_logging.service.ts_
+```
+export class LoggingService {
+  logStatusChange(status: string) {
+    console.log('A server status changed, new status: ' + status);
+  }
+}
+```
+
+_component.ts_
+```
+[...]
+import { LoggingService } from '../logging.service';
+
+@Component({
+  [...]
+  providers: [LoggingService]
+})
+export class AccountComponent {
+  constructor(private logService: LoggingService) {}
+  onSetTo(status: string) {
+    this.logService.logStatusChange(status);
+  }
+}
+```
