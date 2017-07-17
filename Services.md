@@ -1,4 +1,4 @@
-### Basic service
+## Basic service
 
 _logging.service.ts_
 ```
@@ -26,7 +26,7 @@ export class AccountComponent {
 }
 ```
 
-### Data Service
+## Data Service
 The data service is usually instantiated in the highest component in the hierarchy and flows down. Means, in the child component you shouldn't add it as a provider. If you want your service available everywhere, instantiate it in the app.module.ts
 
 _accounts.service.ts_
@@ -116,7 +116,7 @@ export class NewAccountComponent {
 
 ```
 
-### Service in a service injection
+## Service in a service injection
 In this exemple we want to use (inject) LoggingService in AccountsService
 
 _app.module.ts_
