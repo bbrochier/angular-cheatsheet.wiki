@@ -81,7 +81,7 @@ export class BetterHighlightDirective {
 }
 ```
 
-### Custom directive HostBinding
+## Custom directive HostBinding
 
 _my-directive.directive.ts_
 ```
