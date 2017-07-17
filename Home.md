@@ -386,7 +386,7 @@ export class AccountsService {
 }
 ```
 
-_parent.component.ts_
+_app.module.ts_
 ```
 [...]
 import { AccountsService } from './accounts.service';
@@ -443,4 +443,60 @@ export class NewAccountComponent {
   }
 }
 
+```
+
+### Service in a service injection
+In this exemple we want to use (inject) LoggingService in AccountsService
+
+_app.module.ts_
+```
+[...]
+import { AccountsService } from './accounts.service';
+import { LoggingService } from './logging.service';
+
+@NgModule({
+ [...]
+  providers: [
+    AccountsService,
+    LoggingService
+  ]
+})
+[...]
+
+```
+
+_accounts.service.ts_
+```
+import {Injectable} from "@angular/core";
+import {LoggingService} from "./logging.service";
+
+@Injectable()
+export class AccountsService {
+  accounts = [
+    {
+      name: 'Master Account',
+      status: 'active'
+    },
+    {
+      name: 'Testaccount',
+      status: 'inactive'
+    },
+    {
+      name: 'Hidden Account',
+      status: 'unknown'
+    }
+  ];
+
+  constructor(private loggingService: LoggingService) {}
+
+  addAccount(name: string, status: string) {
+    this.accounts.push({name: name, status: status});
+    this.loggingService.logStatusChange(status);
+  }
+
+  updateAccount(id: number, status: string) {
+    this.accounts[id].status = status;
+    this.loggingService.logStatusChange(status);
+  }
+}
 ```
