@@ -1,6 +1,3 @@
-
-## Services
-
 ### Basic service
 
 _logging.service.ts_
