@@ -115,15 +115,15 @@ export class UserComponent implements OnInit {
   constructor(private route: ActivatedRoute) { }
 
   ngOnInit() {
-    //Use if you are sure you will load a new component
+    //Use only this if you are sure you will load a new component
     //As the current component won't be refreshed and changes not displayed
     this.user = {
       id: this.route.snapshot.params['id'],
       name: this.route.snapshot.params['name']
     };
 
-    //Use if you change route while staying on the same component.
-    //This method observe the data and reload the component
+    //Add this if you change route while staying on the same component.
+    //This observe the data and reload the component
     this.route.params.subscribe(
       (params: Params) => {
         this.user.id = params['id'];
