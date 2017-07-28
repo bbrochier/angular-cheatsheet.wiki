@@ -34,7 +34,7 @@ _app.component.html_
 </div>
 ```
 
-## Links
+## Links navigation
 
 `routerLinkActive="myActiveClass"` : add class to active link
 
@@ -55,4 +55,27 @@ _app.component.html_
 </ul>
 
 <router-outlet></router-outlet>
+```
+
+## Programmed navigation
+
+_app.component.ts_
+```
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html'
+})
+export class HomeComponent {
+
+  constructor(private myRouter: Router) { }
+
+  onLoadServers() {
+    //complex calculation
+    this.myRouter.navigate(['/servers']);
+  }
+
+}
 ```
