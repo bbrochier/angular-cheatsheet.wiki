@@ -36,9 +36,9 @@ _app.component.html_
 
 ## Links
 
-`routerLinkActive="active"`
+`routerLinkActive="myActiveClass"` : add class to active link
 
-`[routerLinkActiveOptions]="{exact: true}`
+`[routerLinkActiveOptions]="{exact: true}` : add class only if the route match exactly
 
 _app.component.html_
 ```
@@ -46,7 +46,7 @@ _app.component.html_
   <div class="row">
     <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
       <ul class="nav nav-tabs">
-        <li role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <li role="presentation" routerLinkActive="myActiveClass" [routerLinkActiveOptions]="{exact: true}">
           <a routerLink="/">Home</a>
         </li>
         <li role="presentation" routerLinkActive="active">
